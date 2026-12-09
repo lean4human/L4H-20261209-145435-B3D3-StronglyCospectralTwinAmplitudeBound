@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The definition includes the identity matrix at time zero and gives the reverse-time walk for negative times.",
+      "clause": "adjacency-walk",
+      "conclusion": "The definition gives the same transition matrix exp(itA) as the frozen manuscript and §1 of the paper.",
+      "definitions": "A is the zero-one adjacency matrix. Multiplication by i and scaling by the real t occur inside the complex matrix exponential.",
+      "dependencies": "The target uses Mathlib simple graphs, complex matrices with the L2 operator norm context, and the normed-space exponential.",
+      "hypotheses": "SimpleGraph imposes undirected adjacency without loops. DecidableRel supplies the decision procedure for the adjacency entries.",
+      "nonvacuity": "Every finite simple graph can be labeled by Fin n, and every such adjacency relation admits a decision procedure.",
+      "quantifiers": "Every finite graph size and every simple graph on that vertex set are allowed, and the walk is defined at each real time.",
+      "scope_and_credit": "Section 1, printed and PDF p. 2, defines the adjacency quantum walk used in the §9 question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n below two the distinctness premise rules out a qualifying pair. Both adjacent and nonadjacent pairs are admitted when n is larger.",
+      "clause": "distinct-twins",
+      "conclusion": "The remaining conclusions are conditional on this twin relation together with the separate strong cospectrality hypothesis.",
+      "definitions": "The two neighbor sets agree outside the pair because graph adjacency is symmetric and the equivalence compares incidence at x.",
+      "dependencies": "The graph symmetry in Mathlib identifies adjacency written as G.Adj x u with membership in the neighborhood of u.",
+      "hypotheses": "The explicit u ≠ v antecedent and the two exclusions on x implement the distinct pair and third-vertex assumptions in the README.",
+      "nonvacuity": "The distinct vertices of K₂ satisfy this premise, including its boundary case with no third vertex.",
+      "quantifiers": "The target takes every pair u, v and tests the adjacency equivalence for each vertex x distinct from both.",
+      "scope_and_credit": "Section 3, printed and PDF p. 4, defines twins and distinguishes true twins from false twins by the edge within the pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero projection satisfies the equality with c = 1. Repeated eigenvalues are handled by projecting to their entire eigenspaces.",
+      "clause": "strong-cospectrality",
+      "conclusion": "The formulation over all real e has the same truth value as the eigenvalue formulation because both projected vectors vanish off the spectrum.",
+      "definitions": "A real scalar of absolute value one is ±1. Pi.single x 1 is the vertex coordinate vector to which the full projector is applied.",
+      "dependencies": "The real orthonormal eigenbasis gives the full projector as the sum of its basis-vector outer products in the selected eigenspace.",
+      "hypotheses": "The hypothesis is an equality of projected vectors up to sign, which is the strong cospectrality required in the manuscript.",
+      "nonvacuity": "The two coordinate vectors of K₂ have equal projections onto the symmetric eigenspace and opposite projections onto the antisymmetric eigenspace.",
+      "quantifiers": "The existential real sign c lies inside the universal quantifier on e, so it can be chosen separately at each eigenvalue.",
+      "scope_and_credit": "Section 9, p. 27, singles out strongly cospectral twins and cites Monterde [24, Corollary 3.14] for its motivating cases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An eigenvalue of any multiplicity contributes one index with its full projection weight. An unsupported value and θ are both omitted.",
+      "clause": "twin-eigenvalue-and-support",
+      "conclusion": "The resulting subtype J, the weight a and the real gap γ implement the same spectral data as the displayed formulas.",
+      "definitions": "The definition of twinEigenvalue branches on the edge u v. The image of the Hermitian eigenvalues removes multiplicity and the filter requires e ≠ θ and a positive diagonal weight.",
+      "dependencies": "Section 2 defines support using a nonzero diagonal. Full orthogonal projector diagonals are sums of squares, so positive and nonzero select the same support.",
+      "hypotheses": "The twin condition makes the coordinate difference a θ-eigenvector. The support filter enforces a positive weight a at every retained index.",
+      "nonvacuity": "The archived C₅[O₂] example has θ = 0 and three retained eigenvalues, with weights 1/10, 1/5 and 1/5.",
+      "quantifiers": "For each qualifying pair the target fixes θ and sums over one index for each distinct supported real eigenvalue other than θ.",
+      "scope_and_credit": "Section 2, p. 3, defines Eλ and support. Lemma 3.3, p. 5, gives the twin difference eigenvalue and describes the full projection at θ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality includes t = 0, where both entries are one, and all negative and positive times.",
+      "clause": "equal-complex-return-amplitudes",
+      "conclusion": "Lean asserts equality of the complex amplitudes, which also gives equality of their norms at every real time.",
+      "definitions": "Each side is a complex entry of the same adjacency transition matrix U at the indicated twin vertex.",
+      "dependencies": "The spectral-projector definition and strong cospectrality give equal diagonal spectral weights, and the spectral expansion uses the same phase at each eigenvalue.",
+      "hypotheses": "The standing distinctness, twin and strong cospectrality hypotheses already apply when the first conjunct is reached.",
+      "nonvacuity": "The two distinct vertices in K₂ give a qualifying pair even though K₂ does not satisfy the sedentarity criterion.",
+      "quantifiers": "For every qualifying graph and vertex pair, the first conjunct compares the two diagonal entries at every real time.",
+      "scope_and_credit": "This equality in the frozen formulation is supplied by the fixed TrureTuring result at line 275 and relates the bound at u to the bound at v.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero family fails oddness. For a singleton retained support the single nonzero gap forces its coefficient to vanish.",
+      "clause": "odd-integer-gap-relation",
+      "conclusion": "Both the zero-gap equation and oddness are required for the same family, in the criterion and in the lower bound.",
+      "definitions": "The gap equation is a real sum with the coefficients cast from integers. Odd tests the coefficient sum in the integers.",
+      "dependencies": "The finite sums use the set of distinct eigenvalues from the full projectors and use exact real adjacency gaps.",
+      "hypotheses": "The spectral data use the fixed θ attached to the pair and omit both θ and the zero-weight eigenspaces.",
+      "nonvacuity": "The archived C₅[O₂] gaps 4, −1 + √5 and −1 − √5 admit the relation (1, 2, 2) with odd sum five.",
+      "quantifiers": "The family assigns an arbitrary signed integer to every element of the finite support subtype J.",
+      "scope_and_credit": "Theorem 2.2(2), p. 4, equation (2.3), is the paper location for the odd relation in the half-weight case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition quantifies over strictly positive times. It requires neither attainment of an infimum nor a positive period.",
+      "clause": "sedentariness-equivalence",
+      "conclusion": "The text and Lean require that u is sedentary precisely when at least one odd zero-gap relation exists.",
+      "definitions": "The complex norm is modulus. A positive uniform lower bound on all positive-time values is the condition in (1.2).",
+      "dependencies": "Theorem 2.2(2) uses half spectral weight. The fixed result at lines 273–274 gives (Eθ)uu = 1/2 under the twin hypotheses, including repeated θ.",
+      "hypotheses": "The two vertex hypotheses imply half weight at θ, which is the specialization used to match the qualitative result of Theorem 2.2(2).",
+      "nonvacuity": "The C₅[O₂] instance of Example 7.14 has sedentary twins, with a matching odd relation recorded in the archive.",
+      "quantifiers": "There is a single positive C valid for every positive real time. The other side existentially quantifies one integer family, and the biconditional asserts both implications.",
+      "scope_and_credit": "The paper states the qualitative criterion in Theorem 2.2(2) and discusses the twin-vertex characterization in Theorem 3.5, credited there to Monterde [26].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coefficients contribute zero. Positivity of D excludes zero division, and the inequality covers t = 0 and negative t as written.",
+      "clause": "positive-denominator-and-uniform-bound",
+      "conclusion": "The final conjunct asserts positivity of D and the bound at u. The first conjunct gives equality of complex returns and transfers the same bound to v.",
+      "definitions": "D is the finite real sum of each squared coefficient divided by its positive diagonal spectral weight. The numerator of the lower bound is two.",
+      "dependencies": "The lower bound uses the same weights and exact gaps as the criterion. The fixed TrureTuring statement supplies it at line 277.",
+      "hypotheses": "Positivity of the retained weights makes every summand nonnegative, and oddness of the coefficient sum supplies a nonzero coefficient.",
+      "nonvacuity": "The archived (1, 2, 2) relation for C₅[O₂] yields D = 50 and a lower bound of 1/25.",
+      "quantifiers": "Every integer family satisfying oddRelation has its own D and must meet the displayed lower bound at every real time.",
+      "scope_and_credit": "The §9 question, p. 27, asks for a bound in general. The relation-dependent 2/D expression is the TrureTuring contribution in the frozen formulation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d5e68f4775d87912d07a1506a215b9ea389f6b4315abfaaab6b0ee320cc7b368",
+  "repository": "lean4human/L4H-20261209-145435-B3D3-StronglyCospectralTwinAmplitudeBound",
+  "reviewer_operation": "site-review-iININyCJot4JamECkNdPU4c25t6hwW-ElRt-2uNYiLM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses account for the adjacency walk, distinct twins, strong cospectrality, the full spectral projectors and retained support, equality of the complex amplitudes, the odd integer relation, both directions of the sedentariness criterion, positivity of D and the bound at every real time. The norm equality in the frozen README follows from the complex equality in the first conjunct. The second research paragraph of §9 places the general lower-bound question in the setting of strongly cospectral twins. The paper supplies the qualitative half-weight criterion, and the fixed TrureTuring declaration supplies the explicit quantitative resolution recorded by the README.",
+  "source_digest": "78f7d452ef5b94f021582f707ca94409c2848b9f8824b6699e1fa1154e7280a0",
+  "target_id": "proposition"
+}

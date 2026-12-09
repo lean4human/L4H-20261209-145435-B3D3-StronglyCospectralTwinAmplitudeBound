@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(A\\) be the adjacency matrix of a finite simple graph and \\(U(t)=\\exp(itA)\\).",
+      "id": "adjacency-walk",
+      "lean_fragment": "noncomputable def MeagherMonterdeNguyenTwinBound.walk {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (t : ℝ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  NormedSpace.exp (t • (Complex.I • G.adjMatrix ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Twin vertices have the same neighbors outside \\(\\{u,v\\}\\).",
+      "id": "distinct-twins",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (u v : Fin n),\n    u ≠ v →\n    (∀ x, x ≠ u → x ≠ v → (G.Adj x u ↔ G.Adj x v)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Strong cospectrality means that for every eigenvalue \\(\\lambda\\), \\(E_\\lambda\\mathbf e_u=\\pm E_\\lambda\\mathbf e_v\\), with the sign allowed to depend on \\(\\lambda\\) and \\(\\mathbf e_x\\) the coordinate vector at \\(x\\).",
+      "id": "strong-cospectrality",
+      "lean_fragment": "def MeagherMonterdeNguyenTwinBound.stronglyCospectral {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (u v : Fin n) : Prop :=\n  ∀ e : ℝ, ∃ c : ℝ, |c| = 1 ∧\n    MeagherMonterdeNguyenTwinBound.projector G e *ᵥ Pi.single u 1 =\n      c • (MeagherMonterdeNguyenTwinBound.projector G e *ᵥ Pi.single v 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put \\(\\theta=-1\\) if \\(u\\) and \\(v\\) are adjacent, and \\(\\theta=0\\) otherwise. Let \\(J\\) be the set of distinct eigenvalues \\(\\lambda\\ne\\theta\\) for which \\(a_\\lambda=(E_\\lambda)_{uu}>0\\), with \\(E_\\lambda\\) the orthogonal projector onto the full \\(\\lambda\\)-eigenspace of \\(A\\).",
+      "id": "twin-eigenvalue-and-support",
+      "lean_fragment": "let θ := MeagherMonterdeNguyenTwinBound.twinEigenvalue G u v\n    let J := ↥(MeagherMonterdeNguyenTwinBound.remainingSupport G u v)\n    let a (e : J) := MeagherMonterdeNguyenTwinBound.projector G e u u\n    let γ (e : J) := (e : ℝ) - θ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that \\(U(t)_{uu}=U(t)_{vv}\\) for every real \\(t\\)",
+      "id": "equal-complex-return-amplitudes",
+      "lean_fragment": "(∀ t : ℝ, U t u u = U t v v) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is an integer family \\((\\ell_\\lambda)_{\\lambda\\in J}\\) with\n\\[\n\\sum_{\\lambda\\in J}\\ell_\\lambda(\\lambda-\\theta)=0,\\qquad\n\\sum_{\\lambda\\in J}\\ell_\\lambda\\ \\text{odd}.\n\\]",
+      "id": "odd-integer-gap-relation",
+      "lean_fragment": "let oddRelation (ℓ : J → ℤ) := (∑ e, (ℓ e : ℝ) * γ e) = 0 ∧ Odd (∑ e, ℓ e)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex \\(u\\) is sedentary if there exists \\(C>0\\) such that \\(|U(t)_{uu}|\\ge C\\) for every \\(t>0\\).",
+      "id": "sedentariness-equivalence",
+      "lean_fragment": "((∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 0 < t → C ≤ ‖U t u u‖) ↔\n      ∃ ℓ, oddRelation ℓ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such family, show that \\(D(\\ell)=\\sum_{\\lambda\\in J}\\ell_\\lambda^2/a_\\lambda>0\\) and that for every real \\(t\\),\n\\[\n|U(t)_{uu}|=|U(t)_{vv}|\\ge \\frac{2}{D(\\ell)}.\n\\]",
+      "id": "positive-denominator-and-uniform-bound",
+      "lean_fragment": "∀ ℓ, oddRelation ℓ → 0 < D ℓ ∧ ∀ t : ℝ, 2 / D ℓ ≤ ‖U t u u‖",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-45f4faab2658bbc4de55096385baa1496be5ad65",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition gives equal complex return amplitudes, an odd integer relation criterion for sedentariness, and the explicit bound 2/D for every such relation and every real time.",
+      "credit": "Karen Meagher, Hermie Monterde and Tung T. Nguyen posed the question in §9 of arXiv:2611.00567v1. The paper states the qualitative criterion in Theorem 2.2(2). The quantitative expression is provided by the fixed TrureTuring result.",
+      "motivation": "Section 9 asks for a positive lower bound on the return amplitude of sedentary strongly cospectral twins. The authors motivate the question by cases (3) and (4) of Theorem 7.10.",
+      "statement": "Let \\(A\\) be the adjacency matrix of a finite simple graph and \\(U(t)=\\exp(itA)\\). Let \\(u,v\\) be distinct strongly cospectral twins. Put \\(\\theta=-1\\) if \\(u\\) and \\(v\\) are adjacent, and \\(\\theta=0\\) otherwise. Let \\(J\\) be the set of distinct eigenvalues \\(\\lambda\\ne\\theta\\) for which \\(a_\\lambda=(E_\\lambda)_{uu}>0\\), with \\(E_\\lambda\\) the orthogonal projector onto the full \\(\\lambda\\)-eigenspace of \\(A\\).\n\nShow that \\(U(t)_{uu}=U(t)_{vv}\\) for every real \\(t\\) and that \\(u\\) is sedentary if and only if there is an integer family \\((\\ell_\\lambda)_{\\lambda\\in J}\\) with\n\\[\n\\sum_{\\lambda\\in J}\\ell_\\lambda(\\lambda-\\theta)=0,\\qquad\n\\sum_{\\lambda\\in J}\\ell_\\lambda\\ \\text{odd}.\n\\]\nFor every such family, show that \\(D(\\ell)=\\sum_{\\lambda\\in J}\\ell_\\lambda^2/a_\\lambda>0\\) and that for every real \\(t\\),\n\\[\n|U(t)_{uu}|=|U(t)_{vv}|\\ge \\frac{2}{D(\\ell)}.\n\\]",
+      "title": "A return-amplitude bound for sedentary strongly cospectral twins (Meagher–Monterde–Nguyen)"
+    },
+    "zh": {
+      "contribution": "冻结命题给出两顶点的复返回振幅相等、久居性的奇系数和整数关系判据，以及每个此类关系在所有实时间上给出的显式下界 2/D。",
+      "credit": "Karen Meagher、Hermie Monterde 与 Tung T. Nguyen 在 arXiv:2611.00567v1 第 9 节提出问题，并在定理 2.2(2) 陈述定性判据。量化公式由固定的 TrureTuring 声明给出。",
+      "motivation": "论文第 9 节从定理 7.10 的第 (3)、(4) 种情形出发，询问一般强同谱久居孪生顶点的返回振幅能取得怎样的正下界。",
+      "statement": "设 \\(A\\) 是有限简单图的邻接矩阵，\\(U(t)=\\exp(itA)\\)。设 \\(u,v\\) 是两个不同的强同谱孪生顶点。若 \\(u,v\\) 相邻，取 \\(\\theta=-1\\)，否则取 \\(\\theta=0\\)。记 \\(E_\\lambda\\) 为到 \\(A\\) 的整个 \\(\\lambda\\) 特征空间的正交投影，令 \\(J\\) 为所有满足 \\(\\lambda\\ne\\theta\\) 且 \\(a_\\lambda=(E_\\lambda)_{uu}>0\\) 的不同特征值组成的集合。\n\n证明对每个实数 \\(t\\)，都有 \\(U(t)_{uu}=U(t)_{vv}\\)，并证明 \\(u\\) 是久居顶点当且仅当存在一组整数 \\((\\ell_\\lambda)_{\\lambda\\in J}\\) 满足\n\\[\n\\sum_{\\lambda\\in J}\\ell_\\lambda(\\lambda-\\theta)=0,\\qquad\n\\sum_{\\lambda\\in J}\\ell_\\lambda\\ \\text{为奇数}.\n\\]\n对每一组这样的整数，证明 \\(D(\\ell)=\\sum_{\\lambda\\in J}\\ell_\\lambda^2/a_\\lambda>0\\)，且对每个实数 \\(t\\)，\n\\[\n|U(t)_{uu}|=|U(t)_{vv}|\\ge \\frac{2}{D(\\ell)}.\n\\]",
+      "title": "久居的强同谱孪生顶点的返回振幅下界（Meagher–Monterde–Nguyen）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-145435-B3D3-StronglyCospectralTwinAmplitudeBound",
+  "review_scope": {
+    "boundary_cases": "Graph orders below two cannot yield a distinct pair. The support omits θ and zero weights, the all-zero coefficient family fails oddness, and the bound includes both time zero and negative times.",
+    "correspondence": {
+      "conclusion": "The target gives equality of complex returns at all real times, a two-way criterion on positive-time sedentariness, and a positive denominator and uniform floor 2/D for every odd zero-gap relation.",
+      "correspondence": "The eigenbasis sum is the full projector. Its positive diagonal selects supported eigenvalues. The norm reads the complex amplitude modulus and the equality conjunct gives the same bound at the second twin.",
+      "definitions": "Section 1 and (1.2) give the adjacency walk and sedentariness. Sections 2 and 3 give the full projectors, support and twin relation. Lemma 3.3 gives θ. The frozen definitions specify strong cospectrality, signed gap relations and D.",
+      "hypotheses": "The target uses every finite simple graph and every distinct pair with identical adjacency outside the pair and eigenprojector components equal up to signs.",
+      "reviewer": "site-review-iININyCJot4JamECkNdPU4c25t6hwW-ElRt-2uNYiLM",
+      "scope": "The paper supplies the question and qualitative context. The explicit relation-dependent formula is the frozen resolution from TrureTuring. The same graph and time domains apply to adjacent and nonadjacent twins, including cases with irrational gaps.",
+      "source_statement": "ArXiv v1, printed and PDF p. 27, §9, closes its second research paragraph by asking for a bound for sedentary twins that admit strong cospectrality. The frozen README states a relation-dependent resolution of that question."
+    },
+    "dependencies": "The target imports Mathlib. Its spectral representation uses Hermitian adjacency matrices and their orthonormal eigenbases. The proof citation selects the final three conjuncts of the fixed TrureTuring statement.",
+    "domains": "Graphs have finite labeled vertex sets Fin n, projectors and spectral weights are real, the walk is complex, times are real, and coefficients are integers indexed by the finite distinct support outside θ.",
+    "nonvacuity": "The archived C₅[O₂] example provides distinct nonadjacent strongly cospectral twins and the odd relation (1, 2, 2). Its return-amplitude bound is 1/25.",
+    "preparer": "site-publication-45f4faab2658bbc4de55096385baa1496be5ad65",
+    "reviewer": "site-review-iININyCJot4JamECkNdPU4c25t6hwW-ElRt-2uNYiLM",
+    "source_sha256": "78f7d452ef5b94f021582f707ca94409c2848b9f8824b6699e1fa1154e7280a0",
+    "target_digest": "1339470741b63f6fd6c807c0392ca42017e8fe2a5b8a7c8bfe259df23aa5136b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Karen Meagher",
+      "Hermie Monterde",
+      "Tung T. Nguyen"
+    ],
+    "locator": "arXiv:2611.00567v1, §9, second research question, printed and PDF p. 27, final sentence of the paragraph beginning “For sedentary vertex-transitive graphs with twins”.",
+    "path": "README.md",
+    "prior_credit": "Theorem 2.2(2) of Meagher, Monterde and Nguyen gives the qualitative criterion when the projector weight is one half. Lemma 3.3 identifies the twin eigenvalue. Theorem 7.10 gives bounds in its first two, vertex-transitive cases and motivates the §9 question for strongly cospectral twins. TrureTuring contributors give the relation-dependent bound in StronglyCospectralTwinAmplitudeBound.result for arbitrary finite simple graphs.",
+    "revision": "45f4faab2658bbc4de55096385baa1496be5ad65",
+    "sha256": "78f7d452ef5b94f021582f707ca94409c2848b9f8824b6699e1fa1154e7280a0"
+  },
+  "source_digest": "78f7d452ef5b94f021582f707ca94409c2848b9f8824b6699e1fa1154e7280a0",
+  "sources": {
+    "README.md": {
+      "sha256": "78f7d452ef5b94f021582f707ca94409c2848b9f8824b6699e1fa1154e7280a0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Finset\nopen scoped BigOperators Matrix.Norms.L2Operator\n\n/-- The orthogonal projector onto the full real adjacency eigenspace at `e`. -/\nnoncomputable def MeagherMonterdeNguyenTwinBound.projector {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (e : ℝ) :\n    Matrix (Fin n) (Fin n) ℝ := by\n  classical\n  let hA := G.isHermitian_adjMatrix ℝ\n  exact ∑ i with hA.eigenvalues i = e,\n    vecMulVec ⇑(hA.eigenvectorBasis i) ⇑(hA.eigenvectorBasis i)\n\n/-- The adjacency eigenvalue of the difference of the twin coordinate vectors. -/\ndef MeagherMonterdeNguyenTwinBound.twinEigenvalue {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (u v : Fin n) : ℝ :=\n  if G.Adj u v then -1 else 0\n\n/-- The distinct eigenvalues in the support of `u` other than the twin eigenvalue. -/\nnoncomputable def MeagherMonterdeNguyenTwinBound.remainingSupport {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (u v : Fin n) : Finset ℝ := by\n  classical\n  exact (univ.image (G.isHermitian_adjMatrix ℝ).eigenvalues).filter fun e =>\n    e ≠ MeagherMonterdeNguyenTwinBound.twinEigenvalue G u v ∧\n      0 < MeagherMonterdeNguyenTwinBound.projector G e u u\n\n/-- The projected coordinate vectors agree up to sign in every eigenspace. -/\ndef MeagherMonterdeNguyenTwinBound.stronglyCospectral {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (u v : Fin n) : Prop :=\n  ∀ e : ℝ, ∃ c : ℝ, |c| = 1 ∧\n    MeagherMonterdeNguyenTwinBound.projector G e *ᵥ Pi.single u 1 =\n      c • (MeagherMonterdeNguyenTwinBound.projector G e *ᵥ Pi.single v 1)\n\n/-- The adjacency transition matrix exp(itA) from §1. -/\nnoncomputable def MeagherMonterdeNguyenTwinBound.walk {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (t : ℝ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  NormedSpace.exp (t • (Complex.I • G.adjMatrix ℂ))\n\n/-- A relation-dependent bound for sedentary strongly cospectral twins, §9. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (u v : Fin n),\n    u ≠ v →\n    (∀ x, x ≠ u → x ≠ v → (G.Adj x u ↔ G.Adj x v)) →\n    MeagherMonterdeNguyenTwinBound.stronglyCospectral G u v →\n    let θ := MeagherMonterdeNguyenTwinBound.twinEigenvalue G u v\n    let J := ↥(MeagherMonterdeNguyenTwinBound.remainingSupport G u v)\n    let a (e : J) := MeagherMonterdeNguyenTwinBound.projector G e u u\n    let γ (e : J) := (e : ℝ) - θ\n    let U (t : ℝ) := MeagherMonterdeNguyenTwinBound.walk G t\n    let oddRelation (ℓ : J → ℤ) := (∑ e, (ℓ e : ℝ) * γ e) = 0 ∧ Odd (∑ e, ℓ e)\n    let D (ℓ : J → ℤ) := ∑ e, (ℓ e : ℝ) ^ 2 / a e\n    (∀ t : ℝ, U t u u = U t v v) ∧\n    ((∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 0 < t → C ≤ ‖U t u u‖) ↔\n      ∃ ℓ, oddRelation ℓ) ∧\n    ∀ ℓ, oddRelation ℓ → 0 < D ℓ ∧ ∀ t : ℝ, 2 / D ℓ ≤ ‖U t u u‖\n",
+    "state": "preparing",
+    "target_digest": "1339470741b63f6fd6c807c0392ca42017e8fe2a5b8a7c8bfe259df23aa5136b"
+  },
+  "target_id": "proposition"
+}
