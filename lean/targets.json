@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-145435-B3D3-StronglyCospectralTwinAmplitudeBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(A\\) be the adjacency matrix of a finite simple graph and \\(U(t)=\\exp(itA)\\). Let \\(u,v\\) be distinct strongly cospectral twins. Put \\(\\theta=-1\\) if \\(u\\) and \\(v\\) are adjacent, and \\(\\theta=0\\) otherwise. Let \\(J\\) be the set of distinct eigenvalues \\(\\lambda\\ne\\theta\\) for which \\(a_\\lambda=(E_\\lambda)_{uu}>0\\), with \\(E_\\lambda\\) the orthogonal projector onto the full \\(\\lambda\\)-eigenspace of \\(A\\).\n\nShow that \\(U(t)_{uu}=U(t)_{vv}\\) for every real \\(t\\) and that \\(u\\) is sedentary if and only if there is an integer family \\((\\ell_\\lambda)_{\\lambda\\in J}\\) with\n\\[\n\\sum_{\\lambda\\in J}\\ell_\\lambda(\\lambda-\\theta)=0,\\qquad\n\\sum_{\\lambda\\in J}\\ell_\\lambda\\ \\text{odd}.\n\\]\nFor every such family, show that \\(D(\\ell)=\\sum_{\\lambda\\in J}\\ell_\\lambda^2/a_\\lambda>0\\) and that for every real \\(t\\),\n\\[\n|U(t)_{uu}|=|U(t)_{vv}|\\ge \\frac{2}{D(\\ell)}.\n\\]",
+          "title": "A return-amplitude bound for sedentary strongly cospectral twins (Meagher–Monterde–Nguyen)",
+          "value": "The bound uses the supported spectral gaps and projection weights to quantify how much amplitude remains at either twin throughout the adjacency quantum walk."
+        },
+        "zh": {
+          "statement": "设 \\(A\\) 是有限简单图的邻接矩阵，\\(U(t)=\\exp(itA)\\)。设 \\(u,v\\) 是两个不同的强同谱孪生顶点。若 \\(u,v\\) 相邻，取 \\(\\theta=-1\\)，否则取 \\(\\theta=0\\)。记 \\(E_\\lambda\\) 为到 \\(A\\) 的整个 \\(\\lambda\\) 特征空间的正交投影，令 \\(J\\) 为所有满足 \\(\\lambda\\ne\\theta\\) 且 \\(a_\\lambda=(E_\\lambda)_{uu}>0\\) 的不同特征值组成的集合。\n\n证明对每个实数 \\(t\\)，都有 \\(U(t)_{uu}=U(t)_{vv}\\)，并证明 \\(u\\) 是久居顶点当且仅当存在一组整数 \\((\\ell_\\lambda)_{\\lambda\\in J}\\) 满足\n\\[\n\\sum_{\\lambda\\in J}\\ell_\\lambda(\\lambda-\\theta)=0,\\qquad\n\\sum_{\\lambda\\in J}\\ell_\\lambda\\ \\text{为奇数}.\n\\]\n对每一组这样的整数，证明 \\(D(\\ell)=\\sum_{\\lambda\\in J}\\ell_\\lambda^2/a_\\lambda>0\\)，且对每个实数 \\(t\\)，\n\\[\n|U(t)_{uu}|=|U(t)_{vv}|\\ge \\frac{2}{D(\\ell)}.\n\\]",
+          "title": "久居的强同谱孪生顶点的返回振幅下界（Meagher–Monterde–Nguyen）",
+          "value": "该下界利用特征值支撑上的谱间隙与投影权重，定量刻画邻接量子行走中保留在任一孪生顶点的返回振幅。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Karen Meagher",
+          "Hermie Monterde",
+          "Tung T. Nguyen"
+        ],
+        "locator": "arXiv:2611.00567v1, §9, second research question, printed and PDF p. 27, final sentence of the paragraph beginning “For sedentary vertex-transitive graphs with twins”.",
+        "path": "README.md",
+        "prior_credit": "Theorem 2.2(2) of Meagher, Monterde and Nguyen gives the qualitative criterion when the projector weight is one half. Lemma 3.3 identifies the twin eigenvalue. Theorem 7.10 gives bounds in its first two, vertex-transitive cases and motivates the §9 question for strongly cospectral twins. TrureTuring contributors give the relation-dependent bound in StronglyCospectralTwinAmplitudeBound.result for arbitrary finite simple graphs.",
+        "revision": "45f4faab2658bbc4de55096385baa1496be5ad65",
+        "sha256": "78f7d452ef5b94f021582f707ca94409c2848b9f8824b6699e1fa1154e7280a0"
+      },
+      "state": "preparing",
+      "target_digest": "1339470741b63f6fd6c807c0392ca42017e8fe2a5b8a7c8bfe259df23aa5136b"
+    }
+  }
 }
