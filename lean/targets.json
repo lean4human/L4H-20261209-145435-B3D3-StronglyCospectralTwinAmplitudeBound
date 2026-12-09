@@ -24,6 +24,30 @@
           "value": "该下界利用特征值支撑上的谱间隙与投影权重，定量刻画邻接量子行走中保留在任一孪生顶点的返回振幅。"
         }
       },
+      "review": {
+        "boundary_cases": "Graph orders below two cannot yield a distinct pair. The support omits θ and zero weights, the all-zero coefficient family fails oddness, and the bound includes both time zero and negative times.",
+        "correspondence": {
+          "conclusion": "The target gives equality of complex returns at all real times, a two-way criterion on positive-time sedentariness, and a positive denominator and uniform floor 2/D for every odd zero-gap relation.",
+          "correspondence": "The eigenbasis sum is the full projector. Its positive diagonal selects supported eigenvalues. The norm reads the complex amplitude modulus and the equality conjunct gives the same bound at the second twin.",
+          "definitions": "Section 1 and (1.2) give the adjacency walk and sedentariness. Sections 2 and 3 give the full projectors, support and twin relation. Lemma 3.3 gives θ. The frozen definitions specify strong cospectrality, signed gap relations and D.",
+          "hypotheses": "The target uses every finite simple graph and every distinct pair with identical adjacency outside the pair and eigenprojector components equal up to signs.",
+          "reviewer": "site-review-iININyCJot4JamECkNdPU4c25t6hwW-ElRt-2uNYiLM",
+          "scope": "The paper supplies the question and qualitative context. The explicit relation-dependent formula is the frozen resolution from TrureTuring. The same graph and time domains apply to adjacent and nonadjacent twins, including cases with irrational gaps.",
+          "source_statement": "ArXiv v1, printed and PDF p. 27, §9, closes its second research paragraph by asking for a bound for sedentary twins that admit strong cospectrality. The frozen README states a relation-dependent resolution of that question."
+        },
+        "dependencies": "The target imports Mathlib. Its spectral representation uses Hermitian adjacency matrices and their orthonormal eigenbases. The proof citation selects the final three conjuncts of the fixed TrureTuring statement.",
+        "domains": "Graphs have finite labeled vertex sets Fin n, projectors and spectral weights are real, the walk is complex, times are real, and coefficients are integers indexed by the finite distinct support outside θ.",
+        "evidence": {
+          "audit_sha256": "f4a595d1aa18d34e89e49b12316687c1fb0919c2fba59583a2b1ea5aefbbdb61",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d5e68f4775d87912d07a1506a215b9ea389f6b4315abfaaab6b0ee320cc7b368"
+        },
+        "nonvacuity": "The archived C₅[O₂] example provides distinct nonadjacent strongly cospectral twins and the odd relation (1, 2, 2). Its return-amplitude bound is 1/25.",
+        "preparer": "site-publication-45f4faab2658bbc4de55096385baa1496be5ad65",
+        "reviewer": "site-review-iININyCJot4JamECkNdPU4c25t6hwW-ElRt-2uNYiLM",
+        "source_sha256": "78f7d452ef5b94f021582f707ca94409c2848b9f8824b6699e1fa1154e7280a0",
+        "target_digest": "1339470741b63f6fd6c807c0392ca42017e8fe2a5b8a7c8bfe259df23aa5136b"
+      },
       "source": {
         "authors": [
           "Karen Meagher",
@@ -36,7 +60,7 @@
         "revision": "45f4faab2658bbc4de55096385baa1496be5ad65",
         "sha256": "78f7d452ef5b94f021582f707ca94409c2848b9f8824b6699e1fa1154e7280a0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1339470741b63f6fd6c807c0392ca42017e8fe2a5b8a7c8bfe259df23aa5136b"
     }
   }
